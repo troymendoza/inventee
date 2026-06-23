@@ -1,0 +1,110 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EventManagementSystem
+{
+    public partial class EMS_CreateEvent : Form
+    {
+        public static string EventName;
+        public static string EventDescrip;
+        public static string EventHost;
+        public static string Contact;
+        public static string StartTime;
+        public static string EndTime;
+        public static string Venue;
+        public static string NumStreet;
+        public static string Brgy;
+        public static string CityMunicip;
+        public static string Prov;
+        public static DateTime EventDate;
+        public EMS_CreateEvent()
+        {
+            InitializeComponent();
+        }
+
+        private void goBackBtn_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_MainMenu signUpForm = new EMS_MainMenu();
+            signUpForm.Show();
+        }
+
+        private void deleteBtn_Click(object sender, EventArgs e)
+        {
+            boxEventName.Text = "";
+            boxEventDescrip.Text = "";
+            boxEventHost.Text = "";
+            boxContact.Text = "";
+            boxVenue.Text = "";
+            boxNumStreet.Text = "";
+            boxBrgy.Text = "";
+            boxCityMunic.Text = "";
+            boxProv.Text = "";
+            boxAttendees.Text = "";
+            comboxStart.SelectedIndex = -1;
+            comboxEnd.SelectedIndex = -1;
+            dateEventPicker.Value = DateTime.Now;
+        }
+
+        private void saveBtn_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(boxEventName.Text) ||
+                            string.IsNullOrWhiteSpace(boxEventDescrip.Text) ||
+                            string.IsNullOrWhiteSpace(boxEventHost.Text) ||
+                            string.IsNullOrWhiteSpace(boxContact.Text) ||
+                            string.IsNullOrWhiteSpace(boxVenue.Text) ||
+                            string.IsNullOrWhiteSpace(boxNumStreet.Text) ||
+                            string.IsNullOrWhiteSpace(boxBrgy.Text) ||
+                            string.IsNullOrWhiteSpace(boxCityMunic.Text) ||
+                            string.IsNullOrWhiteSpace(boxProv.Text) ||
+                            comboxStart.SelectedIndex == -1 ||
+                            comboxEnd.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please, fill all the boxes with the necessary details",
+                    "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            EventName = boxEventName.Text;
+            EventDescrip = boxEventDescrip.Text;
+            EventHost = boxEventHost.Text;
+            Contact = boxContact.Text;
+            StartTime = comboxStart.Text;
+            EndTime = comboxEnd.Text;
+            Venue = boxVenue.Text;
+            NumStreet = boxNumStreet.Text;
+            Brgy = boxBrgy.Text;
+            CityMunicip = boxCityMunic.Text;
+            Prov = boxProv.Text;
+            EventDate = dateEventPicker.Value;
+
+            EMS_SeeEvent seeEventForm = new EMS_SeeEvent();
+            MessageBox.Show("You have made an invitation",
+                "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            this.Hide();
+            seeEventForm.Show();
+        }
+
+        private void EMS_CreateEvent_Load(object sender, EventArgs e)
+        {
+            boxEventName.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxEventDescrip.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxEventHost.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxContact.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            comboxStart.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            comboxEnd.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxVenue.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxNumStreet.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxBrgy.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxCityMunic.Text = EMS_SeeEvent.TextPassedSeeEvent;
+            boxProv.Text = EMS_SeeEvent.TextPassedSeeEvent;
+        }
+    }
+}

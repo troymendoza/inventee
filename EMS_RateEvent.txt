@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EventManagementSystem
+{
+    public partial class EMS_RateEvent : Form
+    {
+        public EMS_RateEvent()
+        {
+            InitializeComponent();
+        }
+
+        private void goBackBtn_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_MainMenu signUpForm = new EMS_MainMenu();
+            signUpForm.Show();
+        }
+
+        private void EMS_RateEvent_Load(object sender, EventArgs e)
+        {
+            CenterAlignText();
+        }
+
+        private void CenterAlignText()
+        {
+            CenterAlignRichTextBox(contEventName);
+            CenterAlignRichTextBox(contStart);
+            CenterAlignRichTextBox(contEnd);
+            CenterAlignRichTextBox(contEventDescrip);
+            CenterAlignRichTextBox(contEventHost);
+            CenterAlignRichTextBox(contContact);
+        }
+
+        private void CenterAlignRichTextBox(RichTextBox richTextBox)
+        {
+            richTextBox.SelectAll();
+            richTextBox.SelectionAlignment = HorizontalAlignment.Center;
+            richTextBox.DeselectAll();
+        }
+
+        private void saveBtn_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Your rating has been saved",
+            "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+        }
+    }
+}

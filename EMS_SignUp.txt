@@ -1,0 +1,99 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Diagnostics;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using MySql.Data;
+using MySql.Data.MySqlClient;
+
+namespace EventManagementSystem
+{
+    public partial class EMS_SignUp : Form
+    {
+        string connectString = "server=localhost; port=3306; database=ems_inventee; user=root; password=";
+
+        public EMS_SignUp()
+        {
+            InitializeComponent();
+        }
+
+        private void confirmBtn_Click(object sender, EventArgs e)
+        {
+            string firstname = boxFirstName.Text.Trim();
+            string lastname = boxLastName.Text.Trim();
+            string email = boxEmail.Text.Trim();
+            string username = contUsername.Text.Trim();
+            string password = contPassword.Text.Trim();
+
+            if (firstname == "" || lastname == "" || email == "" || username == "" || password == "")
+            {
+                MessageBox.Show("Please, provide all the necessary details",
+                    "Unfinished", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else
+            {
+                try
+                {
+                    MySqlConnection conn = new MySqlConnection(connectString);
+                    using (conn)
+                    {
+                        conn.Open();
+                        string query = "INSERT INTO signup_users (first_name, last_name, email_address, username, password) values (@fname, @lname, @email, @uname, @password)";
+
+                        MySqlCommand inv = new MySqlCommand(query, conn);
+                        inv.Parameters.AddWithValue("@fname", firstname);
+                        inv.Parameters.AddWithValue("@lname", lastname);
+                        inv.Parameters.AddWithValue("@email", email);
+                        inv.Parameters.AddWithValue("@uname", username);
+                        inv.Parameters.AddWithValue("@password", password);
+
+                        int status = inv.ExecuteNonQuery();
+
+                        if (status > 0)
+                        {
+                            EMS_MainMenu.FnamePassedEvent = firstname;
+                            EMS_Login.LoggedInUserFirstName = firstname;
+                            Hide();
+                            EMS_Login loginForm = new EMS_Login();
+                            loginForm.Show();
+                            MessageBox.Show("Sign up is successful! You can now enter your Login details in the Login form.",
+                                "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            return;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message.ToString());
+                }
+            }
+        }
+
+        private void clearBtn_Click(object sender, EventArgs e)
+        {
+            boxFirstName.Text = "";
+            boxLastName.Text = "";
+            boxEmail.Text = "";
+            contUsername.Text = "";
+            contPassword.Text = "";
+        }
+
+        private void goBackBtn_Click_1(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_Login loginForm = new EMS_Login();
+            loginForm.Show();
+        }
+
+        private void EMS_SignUp_Load(object sender, EventArgs e)
+        {
+            boxFirstName.Text = EMS_MainMenu.FnamePassedEvent;
+        }
+    }
+}

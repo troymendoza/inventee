@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EventManagementSystem
+{
+    public partial class EMS_Invitation : Form
+    {
+        // Static variable to track if the invitation was declined or accepted
+        public static bool IsInvitationDeclined { get; set; } = false;
+        public static bool IsInvitationAccepted { get; set; } = false;
+
+        public EMS_Invitation()
+        {
+            InitializeComponent();
+        }
+
+        private void goBackBtn_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_MainMenu mainMenu = new EMS_MainMenu();
+            mainMenu.Show();
+        }
+
+        private void EMS_Invitation_Load(object sender, EventArgs e)
+        {
+            CenterAlignText();
+        }
+
+        private void CenterAlignText()
+        {
+            CenterAlignRichTextBox(contEventName);
+            CenterAlignRichTextBox(contStart);
+            CenterAlignRichTextBox(contEnd);
+            CenterAlignRichTextBox(contEventDescrip);
+            CenterAlignRichTextBox(contEventHost);
+            CenterAlignRichTextBox(contContact);
+        }
+
+        private void CenterAlignRichTextBox(RichTextBox richTextBox)
+        {
+            richTextBox.SelectAll();
+            richTextBox.SelectionAlignment = HorizontalAlignment.Center;
+            richTextBox.DeselectAll();
+        }
+
+        private void declineBtn_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Are you sure you don't want to go?", "Confirmation", MessageBoxButtons.YesNo);
+            if (result == DialogResult.Yes)
+            {
+                MessageBox.Show("You just declined the invitation.", "Declined", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // Set the static variable to true to indicate the invitation was declined
+                IsInvitationDeclined = true;
+
+                // Redirect to EMS_MainMenu
+                Hide();
+                EMS_MainMenu mainMenu = new EMS_MainMenu();
+                mainMenu.Show();
+            }
+            else if (result == DialogResult.No)
+            {
+                // Do nothing, just close the message box
+            }
+        }
+
+        private void acceptBtn_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Great! You just accepted the invitation.",
+                "Accepted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Set the static variable to true to indicate the invitation was accepted
+            IsInvitationAccepted = true;
+
+            // Redirect to EMS_MainMenu
+            Hide();
+            EMS_MainMenu mainMenu = new EMS_MainMenu();
+            mainMenu.Show();
+        }
+    }
+}

@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EventManagementSystem
+{
+    public partial class EMS_SeeEvent : Form
+    {
+        public static string TextPassedSeeEvent;
+        public EMS_SeeEvent()
+        {
+            InitializeComponent();
+        }
+
+        private void goBackBtn_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_MainMenu signUpForm = new EMS_MainMenu();
+            signUpForm.Show();
+        }
+
+        private void EMS_SeeEvent_Load(object sender, EventArgs e)
+        {
+            contEventName.Text = EMS_CreateEvent.EventName;
+            contEventDescrip.Text = EMS_CreateEvent.EventDescrip;
+            contEventHost.Text = EMS_CreateEvent.EventHost;
+            contContact.Text = EMS_CreateEvent.Contact;
+            contStart.Text = EMS_CreateEvent.StartTime;
+            contEnd.Text = EMS_CreateEvent.EndTime;
+            contVenue.Text = EMS_CreateEvent.Venue;
+            contNumStreet.Text = EMS_CreateEvent.NumStreet;
+            contBrgy.Text = EMS_CreateEvent.Brgy;
+            contCityMunicip.Text = EMS_CreateEvent.CityMunicip;
+            contProv.Text = EMS_CreateEvent.Prov;
+            dateEventCont.Value = EMS_CreateEvent.EventDate;
+
+            CenterAlignText();
+        }
+
+        private void CenterAlignText()
+        {
+            CenterAlignRichTextBox(contEventName);
+            CenterAlignRichTextBox(contStart);
+            CenterAlignRichTextBox(contEnd);
+            CenterAlignRichTextBox(contEventDescrip);
+            CenterAlignRichTextBox(contEventHost);
+            CenterAlignRichTextBox(contContact);
+        }
+
+        private void CenterAlignRichTextBox(RichTextBox richTextBox)
+        {
+            richTextBox.SelectAll();
+            richTextBox.SelectionAlignment = HorizontalAlignment.Center;
+            richTextBox.DeselectAll();
+        }
+
+        private void shareBtn_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("The invitation has been sent to the selected friends",
+                "Sent", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void selectAllCheckbox_CheckedChanged(object sender, EventArgs e)
+        {
+            for (int i = 0; i < friendsList.Items.Count; i++)
+            {
+                friendsList.SetItemChecked(i, selectAllCheckbox.Checked);
+            }
+        }
+    }
+}

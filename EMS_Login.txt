@@ -1,0 +1,101 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using MySql.Data;
+using MySql.Data.MySqlClient;
+
+namespace EventManagementSystem
+{
+    public partial class EMS_Login : Form
+    {
+        string connectString = "server=localhost; port=3306; database=ems_inventee; user=root; password=";
+        public static string LoggedInUserFirstName;
+
+        public EMS_Login()
+        {
+            InitializeComponent();
+        }
+
+        private void loginBtn_Click(object sender, EventArgs e)
+        {
+            string username = boxUsername.Text.Trim();
+            string password = boxPassword.Text.Trim();
+
+            if (username == "" || password == "")
+            {
+                MessageBox.Show("Please, provide your username and password",
+                    "Unfinished", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else
+            {
+                try
+                {
+                    MySqlConnection conn = new MySqlConnection(connectString);
+                    using (conn)
+                    {
+                        conn.Open();
+                        string query = "SELECT first_name FROM signup_users WHERE username = @uname AND password = @password LIMIT 1";
+                        MySqlDataAdapter ada = new MySqlDataAdapter(query, conn);
+                        ada.SelectCommand.Parameters.AddWithValue("@uname", username);
+                        ada.SelectCommand.Parameters.AddWithValue("@password", password);
+
+                        DataTable table = new DataTable();
+                        ada.Fill(table);
+
+                        if (table.Rows.Count > 0)
+                        {
+                            LoggedInUserFirstName = table.Rows[0]["first_name"].ToString();
+                            EMS_MainMenu.FnamePassedEvent = LoggedInUserFirstName;
+                            MessageBox.Show("Login successful!",
+                                "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            Hide();
+                            EMS_MainMenu mm = new EMS_MainMenu();
+                            mm.Show();
+                            return;
+                        }
+                        else
+                        {
+                            MessageBox.Show("The username and password you entered are invalid",
+                                "Invalid", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message.ToString());
+                }
+            }
+        }
+
+        private void clearBtn_Click(object sender, EventArgs e)
+        {
+            boxUsername.Text = "";
+            boxPassword.Text = "";
+        }
+
+        private void signUpLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            Hide();
+            EMS_SignUp signUpForm = new EMS_SignUp();
+            signUpForm.Show();
+        }
+
+        private void EMS_Login_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void EMS_Login_Load_1(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

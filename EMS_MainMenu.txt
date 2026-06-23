@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EventManagementSystem
+{
+    public partial class EMS_MainMenu : Form
+    {
+        public static string FnamePassedEvent;
+
+        public EMS_MainMenu()
+        {
+            InitializeComponent();
+        }
+
+        private void aboutBtn_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_CreateEvent signUpForm = new EMS_CreateEvent();
+            signUpForm.Show();
+        }
+
+        private void createEventBtn_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_SeeEvent signUpForm = new EMS_SeeEvent();
+            signUpForm.Show();
+        }
+
+        private void seeEventBtn_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_RateEvent signUpForm = new EMS_RateEvent();
+            signUpForm.Show();
+        }
+
+        private void logOutButton_Click(object sender, EventArgs e)
+        {
+            Hide();
+            EMS_Login loginForm = new EMS_Login();
+            loginForm.Show();
+        }
+
+        private void invitationBtn_Click(object sender, EventArgs e)
+        {
+            if (!EMS_Invitation.IsInvitationDeclined && !EMS_Invitation.IsInvitationAccepted)
+            {
+                Hide();
+                EMS_Invitation signUpForm = new EMS_Invitation();
+                signUpForm.Show();
+            }
+            else
+            {
+                if (EMS_Invitation.IsInvitationDeclined)
+                {
+                    MessageBox.Show("Sorry, you have already declined the invitation and cannot view it again.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else if (EMS_Invitation.IsInvitationAccepted)
+                {
+                    MessageBox.Show("You have already accepted the invitation. You cannot open the invitation again.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+        private void EMS_MainMenu_Load(object sender, EventArgs e)
+        {
+            nameOfUser.Text = FnamePassedEvent;
+        }
+    }
+}
